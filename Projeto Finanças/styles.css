@@ -1,0 +1,121 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial;
+}
+
+body {
+  background: #0f172a;
+  color: white;
+  display: flex;
+  justify-content: center;
+  padding: 15px;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 15px;
+}
+
+/* Abas */
+.tabs {
+  display: flex;
+  margin-bottom: 15px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: #334155;
+  color: white;
+  cursor: pointer;
+}
+
+.tabs button:hover {
+  background: #475569;
+}
+
+/* Conteúdo */
+.aba {
+  display: none;
+}
+
+.ativa {
+  display: block;
+}
+
+/* Form */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input, select, button {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  background: #22c55e;
+  color: rgb(0, 0, 0);
+  font-weight: bold;
+}
+
+/* Lista */
+ul {
+  list-style: none;
+  margin-top: 15px;
+}
+
+li {
+  background: #334155;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.entrada {
+  border-left: 5px solid #22c55e;
+}
+
+.saida {
+  border-left: 5px solid #ef4444;
+}
+
+/* Dashboard */
+.saldo-box {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.saldo-box p {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.saldo-inicial {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+canvas {
+  background: white;
+  border-radius: 10px;
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+  .container {
+    padding: 10px;
+  }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle Financeiro</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#22c55e">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-startup-image" href="splash.png">
+  
+<meta name="theme-color" content="#22c55e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Finanças">
+
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+</head>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js')
+    .then(() => console.log("PWA ativo"))
+    .catch(err => console.log(err));
+}
+</script>
+
+<body>
+
+<div class="container">
+  <h1>💰 Finanças</h1>
+
+  <!-- Abas -->
+  <div class="tabs">
+    <button onclick="trocarAba('lancamentos')">Lançamentos</button>
+    <button onclick="trocarAba('dashboard')">Dashboard</button>
+  </div>
+
+  <!-- ABA LANÇAMENTOS -->
+  <div id="lancamentos" class="aba ativa">
+
+    <form id="form">
+      <input type="text" id="description" placeholder="Descrição" required>
+      <input type="number" id="amount" placeholder="Valor" required>
+
+      <select id="type">
+        <option value="entrada">Entrada</option>
+        <option value="saida">Saída</option>
+      </select>
+
+      <button type="submit">Adicionar</button>
+    </form>
+
+    <ul id="list"></ul>
+
+  </div>
+
+  <!-- ABA DASHBOARD -->
+  <div id="dashboard" class="aba">
+
+    <div class="saldo-box">
+      <h2>Saldo Atual</h2>
+      <p>R$ <span id="balance">0.00</span></p>
+    </div>
+
+    <div class="saldo-inicial">
+      <input type="number" id="saldoInicial" placeholder="Saldo inicial">
+      <button onclick="definirSaldo()">Salvar Saldo</button>
+    </div>
+
+    <canvas id="grafico"></canvas>
+
+  </div>
+
+</div>
+
+<script src="scripts.js"></script>
+</body>
+</html>
